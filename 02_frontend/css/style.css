@@ -1,0 +1,145 @@
+/* BankServices : styles de l'interface (apparence uniquement, aucune logique). */
+
+:root {
+  --fond: #f3f5f4;
+  --carte: #ffffff;
+  --texte: #15221d;
+  --texte-doux: #5a6a63;
+  --bordure: #d9e0dc;
+  --accent: #0f6b4f;
+  --accent-fonce: #0a4f3a;
+  --accent-clair: #e3f2ec;
+  --danger: #b3261e;
+  --danger-clair: #fbeae8;
+  --rayon: 10px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* ---------- En-tete et navigation ---------- */
+.entete { background: var(--accent-fonce); color: #fff; }
+.entete__contenu {
+  max-width: 1100px; margin: 0 auto; padding: 18px 20px;
+  display: flex; flex-wrap: wrap; gap: 14px 24px;
+  align-items: center; justify-content: space-between;
+}
+.entete__titre { margin: 0; font-size: 1.5rem; letter-spacing: .2px; }
+.entete__sous-titre { margin: 2px 0 0; font-size: .85rem; opacity: .8; }
+
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav__bouton {
+  font: inherit; font-size: .92rem; color: #fff; cursor: pointer;
+  background: transparent; border: 1px solid rgba(255, 255, 255, .35);
+  padding: 7px 14px; border-radius: 999px;
+}
+.nav__bouton:hover { background: rgba(255, 255, 255, .12); }
+.nav__bouton.actif { background: #fff; color: var(--accent-fonce); border-color: #fff; font-weight: 600; }
+
+/* ---------- Message de retour (succes / erreur) ---------- */
+.message {
+  position: sticky; top: 0; z-index: 10;
+  max-width: 1100px; margin: 12px auto 0; padding: 11px 16px;
+  border-radius: var(--rayon); font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+.message--succes { background: var(--accent-clair); color: var(--accent-fonce); border: 1px solid #b7dccd; }
+.message--erreur { background: var(--danger-clair); color: var(--danger); border: 1px solid #efc4c0; }
+
+/* ---------- Mise en page ---------- */
+.page { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.vue__titre { margin: 4px 0 16px; font-size: 1.25rem; }
+
+.grille { display: grid; gap: 16px; grid-template-columns: 320px 1fr; margin-bottom: 16px; }
+.grille--3 { grid-template-columns: repeat(3, 1fr); }
+
+.carte {
+  background: var(--carte); border: 1px solid var(--bordure);
+  border-radius: var(--rayon); padding: 18px; margin-bottom: 16px;
+}
+.grille > .carte { margin-bottom: 0; }
+.carte__titre { margin: 0 0 12px; font-size: 1.02rem; }
+
+/* ---------- Formulaires ---------- */
+.formulaire { display: flex; flex-direction: column; gap: 12px; }
+.formulaire__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.champ { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; color: var(--texte-doux); font-weight: 500; }
+.champ input, .champ select {
+  font: inherit; color: var(--texte); background: #fff;
+  padding: 9px 10px; border: 1px solid var(--bordure); border-radius: 8px;
+}
+.champ input:focus, .champ select:focus {
+  outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent);
+}
+.champ--recherche { margin-bottom: 12px; }
+.solde-info { margin: 0; font-size: .9rem; color: var(--accent-fonce); font-weight: 600; }
+
+.bouton {
+  font: inherit; font-size: .92rem; cursor: pointer;
+  padding: 8px 16px; border-radius: 8px;
+  background: #fff; color: var(--texte); border: 1px solid var(--bordure);
+}
+.bouton:hover { border-color: var(--accent); }
+.bouton--principal { background: var(--accent); color: #fff; border-color: var(--accent); }
+.bouton--principal:hover { background: var(--accent-fonce); }
+.bouton:disabled { opacity: .55; cursor: not-allowed; }
+.bouton--petit { padding: 4px 10px; font-size: .82rem; }
+
+/* ---------- Tableaux ---------- */
+.tableau-conteneur { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--bordure); white-space: nowrap; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .4px; color: var(--texte-doux); }
+tbody tr:hover { background: #f8faf9; }
+td.montant, th.montant { text-align: right; font-variant-numeric: tabular-nums; }
+td.actions { display: flex; gap: 6px; }
+.positif { color: var(--accent); font-weight: 600; }
+.negatif { color: var(--danger); font-weight: 600; }
+.vide { margin: 8px 0 0; color: var(--texte-doux); font-style: italic; }
+
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; background: var(--accent-clair); color: var(--accent-fonce);
+}
+.badge--epargne { background: #fdf1d8; color: #7a5200; }
+
+/* ---------- Historique et statistiques ---------- */
+.filtres { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+.filtres .champ { min-width: 150px; }
+.filtres .champ:first-child { min-width: 280px; }
+
+.info-compte { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 10px 14px; margin-bottom: 14px; border: 1px solid var(--bordure); border-radius: 8px; }
+.info { display: flex; flex-direction: column; }
+.info__libelle { font-size: .75rem; text-transform: uppercase; letter-spacing: .4px; color: var(--texte-doux); }
+.info__valeur { font-weight: 600; }
+
+.graphique { margin-bottom: 16px; }
+.graphique__titre { margin: 0 0 8px; font-size: .9rem; color: var(--texte-doux); font-weight: 600; }
+.barre { display: grid; grid-template-columns: 70px 1fr 140px; align-items: center; gap: 10px; margin-bottom: 6px; font-size: .88rem; }
+.barre__piste { background: var(--fond); border-radius: 6px; height: 14px; overflow: hidden; }
+.barre__remplissage { height: 100%; border-radius: 6px; }
+.barre__remplissage--depot { background: var(--accent); }
+.barre__remplissage--retrait { background: var(--danger); }
+.barre__valeur { text-align: right; font-variant-numeric: tabular-nums; }
+.statistiques { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); margin-bottom: 14px; }
+.statistiques:empty { display: none; }
+.stat { background: var(--fond); border-radius: 8px; padding: 12px 14px; }
+.stat__valeur { display: block; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat__libelle { font-size: .8rem; color: var(--texte-doux); }
+
+.fiche__liste { margin: 8px 0 0; padding-left: 18px; }
+.pied { text-align: center; color: var(--texte-doux); font-size: .8rem; padding: 18px; }
+
+/* ---------- Petits ecrans ---------- */
+@media (max-width: 860px) {
+  .grille, .grille--3 { grid-template-columns: 1fr; }
+  .statistiques { grid-template-columns: repeat(2, 1fr); }
+}
